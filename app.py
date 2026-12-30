@@ -16,6 +16,11 @@ from dotenv import load_dotenv
 load_dotenv()
 
 api_key = os.getenv("GROQ_API_KEY")
+if not api_key:
+    try:
+        api_key = st.secrets["GROQ_API_KEY"]
+    except (FileNotFoundError, KeyError):
+        api_key = None
 
 
 # ==========================================
@@ -45,7 +50,10 @@ with st.sidebar:
 
 
 if not api_key:
-    st.error("API key not found. Please configure your .env file.")
+    st.error(
+        "API key not found. Add GROQ_API_KEY to your .env file or to this app's "
+        "Secrets in Streamlit Community Cloud."
+    )
     st.stop()
 
 client = Groq(api_key=api_key)

@@ -44,6 +44,18 @@ Keep this key private. The `.env` file is excluded from Git.
 streamlit run app.py
 ```
 
+## Deploy on Streamlit Community Cloud
+
+1. Create an app from the `Apurv965/AI-ChatBot` repository.
+2. Choose the `main` branch and `app.py` as the main file.
+3. In **Advanced settings**, add this secret:
+
+   ```toml
+   GROQ_API_KEY = "your_groq_api_key"
+   ```
+
+   Keep the key in Streamlit Cloud's Secrets settings; do not commit it to Git.
+
 ## Project files
 
 | File | Purpose |
