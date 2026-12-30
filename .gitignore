@@ -1,0 +1,10 @@
+.env
+venv/
+__pycache__/
+
+# Ignore hidden files and directories, except project configuration.
+.*
+!/.gitignore
+!/.streamlit/
+.streamlit/*
+!/.streamlit/config.toml
